@@ -1,0 +1,109 @@
+id: gcp-bucket
+name: GCP Cloud Storage
+version: 1.0.0
+author: Platform Team
+description: Provisions a Google Cloud Storage bucket with configurable storage class, versioning, and access controls.
+category: storage
+icon: assets/icon.png
+
+# Required cloud provider
+cloud_provider: gcp
+
+# Input schema (JSON Schema)
+inputs:
+  type: object
+  required:
+    - project_id
+    - bucket_name
+    - location
+  properties:
+    project_id:
+      type: string
+      title: GCP Project ID
+      description: The ID of the Google Cloud Project
+
+    bucket_name:
+      type: string
+      title: Bucket Name
+      description: Globally unique name for the bucket
+      pattern: "^[a-z0-9][a-z0-9._-]{1,61}[a-z0-9]$"
+
+    location:
+      type: string
+      title: Location
+      description: The location of the bucket (Region or Multi-region)
+      default: US
+      enum:
+        - US
+        - EU
+        - ASIA
+        - us-central1
+        - us-east1
+        - us-west1
+        - europe-west1
+        - asia-southeast1
+
+    storage_class:
+      type: string
+      title: Storage Class
+      description: The storage class of the bucket
+      default: STANDARD
+      enum:
+        - STANDARD
+        - NEARLINE
+        - COLDLINE
+        - ARCHIVE
+
+    versioning_enabled:
+      type: boolean
+      title: Enable Versioning
+      description: Keep multiple versions of an object in this bucket
+      default: false
+
+    uniform_bucket_level_access:
+      type: boolean
+      title: Uniform Bucket Level Access
+      description: Access is controlled only by bucket-level IAM policies (recommended)
+      default: true
+
+    public_access_prevention:
+      type: string
+      title: Public Access Prevention
+      description: Prevents public access to the bucket
+      default: enforced
+      enum:
+        - enforced
+        - inherited
+
+# Output schema
+outputs:
+  type: object
+  properties:
+    bucket_name:
+      type: string
+      description: The name of the created bucket
+    bucket_url:
+      type: string
+      description: The gs:// URL of the bucket
+    bucket_self_link:
+      type: string
+      description: The URI of the created bucket
+
+# Pulumi program entrypoint
+entrypoint: __main__.py
+
+# Required permissions
+permissions:
+  - plugins:provision
+  - resources:storage:create
+
+# UI schema for form rendering
+ui_schema:
+  bucket_name:
+    ui:help: Must be globally unique, lowercase, 3-63 chars
+  location:
+    ui:help: Choose Multi-region (US, EU) for high availability or specific region for lower latency
+  versioning_enabled:
+    ui:widget: checkbox
+  uniform_bucket_level_access:
+    ui:widget: checkbox
