@@ -1,0 +1,8 @@
+config:
+  plugin:location: US
+  plugin:project_id: fast-pagoda-474409-c7
+  plugin:bucket_name: gcp-bcuket-devoteam-2342342
+  plugin:storage_class: STANDARD
+  plugin:versioning_enabled: false
+  plugin:public_access_prevention: enforced
+  plugin:uniform_bucket_level_access: true
